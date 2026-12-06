@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | AI News Credibility System</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .sidebar {
+            width: 230px;
+            min-height: 100vh;
+            position: fixed;
+            inset: 0 auto 0 0;
+            background: #173b70;
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .sidebar h2 {
+            font-size: 19px;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 13px;
+            margin: 8px 0;
+            border-radius: 7px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #315c94;
+        }
+
+        main {
+            max-width: 1000px;
+            margin-left: 230px;
+            padding: 40px;
+        }
+
+        h1, h2 {
+            color: #173b70;
+        }
+
+        .intro, .card {
+            background: white;
+            padding: 26px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .intro p, .card p, .card li {
+            color: #475569;
+            line-height: 1.7;
+        }
+
+        .notice {
+            border-left: 4px solid #f59e0b;
+            padding-left: 16px;
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                position: relative;
+            }
+
+            .sidebar h2 {
+                margin-bottom: 15px;
+            }
+
+            main {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="sidebar" aria-label="Main navigation">
+        <h2>AI News Analyzer</h2>
+        <a href="{{ url_for('dashboard') }}">Analyze News</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('about') }}" class="active" aria-current="page">About Project</a>
+    </nav>
+
+    <main>
+        <section class="intro">
+            <h1>About the AI News Credibility System</h1>
+            <p>
+                The AI News Credibility System is a prototype that helps readers
+                examine news articles by extracting factual claim candidates,
+                checking basic publisher information, and organizing analysis
+                results in a dashboard.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>How it works</h2>
+            <ol>
+                <li>Submit an article URL, paste article text, or provide both.</li>
+                <li>For URLs, the system attempts to extract the article and inspect publisher details.</li>
+                <li>Natural-language processing identifies sentences that may contain factual claims.</li>
+                <li>The system displays the claim review and saves a summary to the analysis dashboard.</li>
+            </ol>
+        </section>
+
+        <section class="card">
+            <h2>Current capabilities</h2>
+            <p>
+                The application provides article extraction, publisher metadata
+                checks, candidate-claim extraction, preliminary claim status
+                summaries, and a record of recent analyses.
+            </p>
+        </section>
+
+        <section class="card notice">
+            <h2>Important limitation</h2>
+            <p>
+                External evidence retrieval is not connected yet. As a result,
+                the system cannot independently confirm whether a claim is true
+                or false, and may report insufficient evidence. Treat its output
+                as an initial review, not a definitive fact-check.
+            </p>
+        </section>
+    </main>
+</body>
+</html>

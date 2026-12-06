@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>News Analysis Results</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        h1, h2 {
+            color: #173b70;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: #e2e8f0;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .supported {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .contradicted {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .mixed {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .insufficient {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .claim {
+            padding: 15px;
+            margin: 12px 0;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        .fact-check-card {
+            padding: 14px;
+            margin: 12px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+
+        .details {
+            color: #475569;
+            line-height: 1.7;
+        }
+
+        .article-content {
+            white-space: pre-wrap;
+            line-height: 1.6;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        a {
+            color: #2563eb;
+        }
+
+        .warning {
+            background: #fff7ed;
+            color: #9a3412;
+            padding: 15px;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+        <h1>News Analysis Report</h1>
+
+        <p><strong>Analysis ID:</strong> {{ result.analysis_id }}</p>
+
+        <h2>{{ result.title }}</h2>
+
+        {% if result.url %}
+            <p>
+                <strong>Article URL:</strong>
+                <a href="{{ result.url }}" target="_blank" rel="noopener noreferrer">
+                    {{ result.url }}
+                </a>
+            </p>
+        {% else %}
+            <p><strong>Submission:</strong> Pasted article text</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Publisher Information</h2>
+
+        {% if result.source_info %}
+
+            {% if result.source_info.success %}
+
+                <p class="details">
+                    <strong>Domain:</strong>
+                    {{ result.source_info.domain or "Not available" }}
+                    <br>
+
+                    <strong>Publisher:</strong>
+                    {{ result.source_info.publisher or "Not available" }}
+                    <br>
+
+                    <strong>Author:</strong>
+                    {{ result.source_info.author or "Not available" }}
+                    <br>
+
+                    <strong>Published Date:</strong>
+                    {{ result.source_info.published_date or "Not available" }}
+                    <br>
+
+                    <strong>HTTPS:</strong>
+                    {{ "Yes" if result.source_info.uses_https else "No" }}
+                    <br>
+
+                    <strong>About page link found:</strong>
+                    {{ "Yes" if result.source_info.has_about_page_link else "No" }}
+                    <br>
+
+                    <strong>Contact page link found:</strong>
+                    {{ "Yes" if result.source_info.has_contact_page_link else "No" }}
+                </p>
+
+            {% else %}
+
+                <p class="warning">
+                    Publisher information could not be retrieved:
+                    {{ result.source_info.error }}
+                </p>
+
+            {% endif %}
+
+        {% else %}
+
+            <p class="details">
+                No URL was submitted. Publisher checks were not performed.
+            </p>
+
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Extracted Claims and Verification</h2>
+
+        {% if result.results %}
+
+            {% for item in result.results %}
+
+                <div class="claim">
+
+                    <p><strong>Claim {{ loop.index }}:</strong></p>
+
+                    <p>{{ item.claim }}</p>
+
+                    {% if item.status == "Supported" %}
+                        <span class="status supported">
+                            {{ item.status }}
+                        </span>
+
+                    {% elif item.status == "Contradicted" %}
+                        <span class="status contradicted">
+                            {{ item.status }}
+                        </span>
+
+                    {% elif item.status == "Mixed evidence" %}
+                        <span class="status mixed">
+                            {{ item.status }}
+                        </span>
+
+                    {% else %}
+                        <span class="status insufficient">
+                            {{ item.status }}
+                        </span>
+                    {% endif %}
+
+                    <p class="details">
+                        {{ item.explanation }}
+                    </p>
+
+                    {% if item.fact_checks %}
+                        <h3>Google Fact Check Results</h3>
+
+                        {% for fact in item.fact_checks %}
+                            <div class="fact-check-card">
+                                <h4>{{ fact.title or "Fact-check article" }}</h4>
+
+                                <p>
+                                    <strong>Matched Claim:</strong>
+                                    {{ fact.matched_claim }}
+                                </p>
+
+                                <p>
+                                    <strong>Publisher:</strong>
+                                    {{ fact.publisher or "Not available" }}
+                                </p>
+
+                                <p>
+                                    <strong>Publisher Rating:</strong>
+                                    {{ fact.rating or "Not available" }}
+                                </p>
+
+                                <p>
+                                    <strong>Review Date:</strong>
+                                    {{ fact.review_date or "Not available" }}
+                                </p>
+
+                                {% if fact.url %}
+                                    <a href="{{ fact.url }}"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
+                                        Read Original Fact Check
+                                    </a>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+
+                    {% else %}
+                        <p>No matching published fact-check articles found.</p>
+                    {% endif %}
+
+                    {% if item.supporting_evidence %}
+                        <p><strong>Supporting evidence:</strong></p>
+                        <ul>
+                            {% for evidence in item.supporting_evidence %}
+                                <li>{{ evidence }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+
+                    {% if item.contradicting_evidence %}
+                        <p><strong>Contradicting evidence:</strong></p>
+                        <ul>
+                            {% for evidence in item.contradicting_evidence %}
+                                <li>{{ evidence }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No factual claim candidates were identified in this article.</p>
+
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Original Article Content</h2>
+
+        <div class="article-content">{{ result.content }}</div>
+    </div>
+
+    <div class="warning">
+        <strong>Important limitation:</strong>
+        This is an initial prototype. Evidence retrieval is not yet connected
+        to external fact-checking sources. Publisher transparency indicators
+        do not establish whether an article is true or false. Do not treat
+        these results as a final fact-check.
+    </div>
+
+    <div class="card">
+        <a href="/">Analyze Another News Article</a>
+        |
+        <a href="/dashboard">Dashboard</a>
+    </div>
+
+</div>
+
+</body>
+</html>

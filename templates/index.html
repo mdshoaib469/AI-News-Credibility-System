@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI News Credibility Analyzer</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        h1 {
+            text-align: center;
+            color: #173b70;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin: 20px 0 8px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #173b70;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #24569b;
+        }
+
+        .error {
+            padding: 12px;
+            border-radius: 8px;
+            background: #fee2e2;
+            color: #991b1b;
+            margin-bottom: 15px;
+        }
+
+        .note {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI News Credibility Analyzer</h1>
+
+    <p class="subtitle">
+        Analyze news articles using AI-powered NLP and evidence-based checks.
+    </p>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form action="{{ url_for('analyze') }}" method="POST">
+
+        <label>Article Title</label>
+        <input
+            type="text"
+            name="article_title"
+            placeholder="Enter news article title"
+        >
+
+        <label>Article URL</label>
+        <input
+            type="url"
+            name="article_url"
+            placeholder="Paste news article URL"
+        >
+
+        <label>News Article Content</label>
+        <textarea
+            name="article_text"
+            placeholder="Paste the complete news article here"
+            rows="8"
+        ></textarea>
+
+        <button type="submit">
+            Analyze News Article
+        </button>
+
+    </form>
+
+    <p class="note">
+        You can submit a URL, paste article content, or provide both.
+        If both are provided, the pasted content is analyzed and the URL
+        is used for publisher checks.
+    </p>
+
+</div>
+
+</body>
+</html>
